@@ -13,6 +13,7 @@ import {
   ArrowRight,
   AlertCircle,
 } from "lucide-react";
+import { GUIDES_DATA } from "@/data/guidesData";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -32,14 +33,24 @@ export default function ExamGuidePage() {
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[#030712] text-slate-900 dark:text-slate-100 py-10 px-4 sm:px-6">
       <div className="max-w-4xl mx-auto space-y-8">
-        {/* Back Button */}
-        <Link
-          href="/"
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.08] text-xs font-semibold hover:bg-slate-100 dark:hover:bg-white/[0.08] transition"
-        >
-          <ArrowLeft className="w-4 h-4 text-emerald-500" />
-          <span>मुख्य पानावर जा (Back to Home)</span>
-        </Link>
+        {/* Top Navigation */}
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.08] text-xs font-semibold hover:bg-slate-100 dark:hover:bg-white/[0.08] transition"
+          >
+            <ArrowLeft className="w-4 h-4 text-emerald-500" />
+            <span>मुख्य पानावर जा (Back to Home)</span>
+          </Link>
+
+          <Link
+            href="/guides"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-600 dark:text-amber-400 hover:underline"
+          >
+            <span>सर्व सविस्तर लेख पहा (Study Guides)</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
+        </div>
 
         {/* Main Article Container */}
         <article className="glass-panel p-6 sm:p-10 rounded-3xl space-y-8 border border-slate-200/80 dark:border-white/[0.08] shadow-xl">
@@ -47,13 +58,13 @@ export default function ExamGuidePage() {
           <header className="space-y-3 border-b border-slate-200 dark:border-white/[0.08] pb-6">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 text-xs font-bold">
               <BookOpen className="w-3.5 h-3.5" />
-              <span>GCC-TBC Complete Study & Exam Guide</span>
+              <span>GCC-TBC Complete Study &amp; Exam Guide</span>
             </div>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight">
-              GCC-TBC (30 & 40 WPM) परीक्षेची संपूर्ण माहिती, गुणांकन पद्धत आणि यशाचे तंत्र
+              GCC-TBC (30 &amp; 40 WPM) परीक्षेची संपूर्ण माहिती, गुणांकन पद्धत आणि यशाचे तंत्र
             </h1>
             <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-              महाराष्ट्र राज्य परीक्षा परिषद (MSCE, Pune) मार्फत घेण्यात येणारी शासकीय संगणक टायपिंग प्रमाणपत्र परीक्षा (GCC-TBC) पहिल्याच प्रयत्नात उत्तीर्ण होण्यासाठी संपूर्ण मार्गदर्शक.
+              महाराष्ट्र राज्य परीक्षा परिषद (MSCE, Pune) मार्फत घेण्यात येणारी शासकीय संगणक टायपिंग प्रमाणपत्र परीक्षा (GCC-TBC) उत्तीर्ण होण्यासाठी संपूर्ण मार्गदर्शक.
             </p>
           </header>
 
@@ -61,10 +72,10 @@ export default function ExamGuidePage() {
           <section className="space-y-4">
             <h2 className="text-xl font-extrabold flex items-center gap-2 text-slate-900 dark:text-white">
               <Target className="w-5 h-5 text-amber-500" />
-              <span>१. परीक्षेचे स्वरूप आणि उत्तीर्ण होण्याचे निकष (Section-A, B & C)</span>
+              <span>१. परीक्षेचे स्वरूप आणि उत्तीर्ण होण्याचे निकष (Section-A, B &amp; C)</span>
             </h2>
             <p className="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
-              GCC-TBC परीक्षा एकूण <strong>१०० गुणांची</strong> असते आणि ती ३ स्वतंत्र विभागांमध्ये विभागलेली असते. सर्वात महत्त्वाचा नियम म्हणजे उमेदवाराला <strong>Section-A, Section-B आणि Section-C या तिन्ही विभागांमध्ये स्वतंत्रपणे किमान ४०% गुण मिळवून उत्तीर्ण होणे अनिवार्य आहे.</strong>
+              GCC-TBC परीक्षा एकूण <strong>१०० गुणांची</strong> असते आणि ती ३ स्वतंत्र विभागांमध्ये विभागलेली असते. उमेदवाराला <strong>Section-A, Section-B आणि Section-C या तिन्ही विभागांमध्ये स्वतंत्रपणे किमान ४०% गुण मिळवून उत्तीर्ण होणे अनिवार्य आहे.</strong>
             </p>
 
             <div className="overflow-x-auto pt-2">
@@ -86,7 +97,7 @@ export default function ExamGuidePage() {
                   </tr>
                   <tr>
                     <td className="py-3 px-4 font-bold text-slate-900 dark:text-white">Section-B</td>
-                    <td className="py-3 px-4">Email, Letter & Statement</td>
+                    <td className="py-3 px-4">Email, Letter &amp; Statement</td>
                     <td className="py-3 px-4">३५ गुण</td>
                     <td className="py-3 px-4 text-emerald-600 dark:text-emerald-400 font-bold">किमान १४ गुण</td>
                   </tr>
@@ -122,7 +133,7 @@ export default function ExamGuidePage() {
               <li className="flex items-start gap-2.5">
                 <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-1" />
                 <span>
-                  <strong>शब्द संख्या:</strong> ३० WPM परीक्षेसाठी किमान <strong>२१० शब्द</strong> (१०५० की-स्ट्रोक्स) आणि ४० WPM परीक्षेसाठी किमान <strong>२८० शब्द</strong> (१४०० की-स्ट्रोक्स) अचूक टाईप करणे आवश्यक असते.
+                  <strong>शब्द संख्या:</strong> ३० WPM परीक्षेसाठी सुमारे <strong>२१० शब्द</strong> (१०५० की-स्ट्रोक्स) आणि ४० WPM परीक्षेसाठी सुमारे <strong>२८० शब्द</strong> (१४०० की-स्ट्रोक्स) अचूक टाईप करणे आवश्यक असते.
                 </span>
               </li>
               <li className="flex items-start gap-2.5">
@@ -191,6 +202,35 @@ export default function ExamGuidePage() {
             </div>
           </section>
 
+          {/* Detailed Study Guides Links Section */}
+          <section className="pt-6 border-t border-slate-200 dark:border-white/[0.08] space-y-4">
+            <div className="flex items-center justify-between">
+              <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">
+                सविस्तर अभ्यास लेख (In-Depth Study Guides)
+              </h2>
+              <Link
+                href="/guides"
+                className="text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-1"
+              >
+                <span>सर्व लेख पहा ({GUIDES_DATA.length})</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+              {GUIDES_DATA.map((guide) => (
+                <Link
+                  key={guide.slug}
+                  href={`/guides/${guide.slug}`}
+                  className="p-3.5 rounded-xl bg-slate-100 dark:bg-white/[0.03] border border-slate-200 dark:border-white/[0.06] hover:border-amber-500/40 font-semibold transition flex items-start justify-between gap-2"
+                >
+                  <span className="line-clamp-2">{guide.title}</span>
+                  <ArrowRight className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
+                </Link>
+              ))}
+            </div>
+          </section>
+
           {/* Call to Action Buttons */}
           <div className="pt-6 border-t border-slate-200 dark:border-white/[0.08] flex flex-wrap gap-3 justify-center">
             <Link
@@ -210,6 +250,19 @@ export default function ExamGuidePage() {
             </Link>
           </div>
         </article>
+
+        {/* Policy Compliant Footer */}
+        <footer className="flex flex-wrap justify-between items-center gap-4 text-xs text-slate-500 pt-2">
+          <span>© {new Date().getFullYear()} GCC TBC Typing Portal</span>
+          <nav className="flex flex-wrap gap-4 font-semibold">
+            <Link href="/" className="hover:text-emerald-500 transition">Home</Link>
+            <Link href="/guides" className="hover:text-emerald-500 transition">Study Guides</Link>
+            <Link href="/about" className="hover:text-emerald-500 transition">About Us</Link>
+            <Link href="/contact" className="hover:text-emerald-500 transition">Contact Us</Link>
+            <Link href="/privacy-policy" className="hover:text-emerald-500 transition">Privacy Policy</Link>
+            <Link href="/disclaimer" className="hover:text-emerald-500 transition">Disclaimer</Link>
+          </nav>
+        </footer>
       </div>
     </div>
   );

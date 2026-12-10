@@ -29,8 +29,9 @@ export default function DisclaimerPage() {
               <span>Important Notice</span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-              Disclaimer & Terms of Use (अस्वीकरण आणि अटी)
+              Disclaimer &amp; Terms of Use (अस्वीकरण आणि अटी)
             </h1>
+            <p className="text-xs text-slate-500">Last Updated: December 2026</p>
           </div>
 
           <div className="space-y-5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
@@ -39,7 +40,7 @@ export default function DisclaimerPage() {
                 1. Non-Affiliation Disclaimer (शासकीय संलग्नतेबाबत स्पष्टीकरण)
               </h2>
               <p>
-                <strong>GCC-TBC Typing Practice Portal</strong> is an independent educational and skill-practice website created to assist students preparing for computer typing examinations. We are <strong>NOT</strong> affiliated, associated, authorized, endorsed by, or in any way officially connected with the <strong>Maharashtra State Council of Examination (MSCE, Pune)</strong> or any government body.
+                <strong>GCC-TBC Typing Practice Portal (gcctbctyping.in)</strong> is an independent educational and skill-practice website created to assist students preparing for computer typing examinations. We are <strong>NOT</strong> affiliated, associated, authorized, endorsed by, or in any way officially connected with the <strong>Maharashtra State Council of Examination (MSCE, Pune)</strong> or any government body.
               </p>
             </section>
 
@@ -48,13 +49,13 @@ export default function DisclaimerPage() {
                 2. Accuracy of Practice Material (सराव साहित्याची अचूकता)
               </h2>
               <p>
-                All typing passages, Remington GAIL keyboard mappings, speed calculation formulas (WPM & Accuracy), and MCQ questions provided on this website are designed strictly for educational practice purposes. While we strive to match the official exam pattern as closely as possible, actual exam software behavior and evaluation rules may vary.
+                All typing passages, Remington GAIL keyboard mappings, speed calculation formulas (WPM &amp; Accuracy), and MCQ questions provided on this website are designed strictly for educational practice purposes. While we strive to match the official exam pattern as closely as possible, actual exam software behavior and evaluation rules may vary.
               </p>
             </section>
 
             <section className="space-y-2">
               <h2 className="text-base font-bold text-slate-900 dark:text-white">
-                3. Fair Use & Intellectual Property
+                3. Fair Use &amp; Intellectual Property
               </h2>
               <p>
                 Users are free to use this platform for personal exam preparation and educational training. Automated scraping, copying of source code, or commercial redistribution of our curated lessons and test modules without prior permission is prohibited.
@@ -62,6 +63,17 @@ export default function DisclaimerPage() {
             </section>
           </div>
         </div>
+
+        {/* Footer Links */}
+        <footer className="flex flex-wrap justify-between items-center gap-4 text-xs text-slate-500 pt-2">
+          <span>© {new Date().getFullYear()} GCC TBC Typing Portal</span>
+          <nav className="flex flex-wrap gap-4 font-semibold">
+            <Link href="/" className="hover:text-emerald-500 transition">Home</Link>
+            <Link href="/about" className="hover:text-emerald-500 transition">About Us</Link>
+            <Link href="/contact" className="hover:text-emerald-500 transition">Contact Us</Link>
+            <Link href="/privacy-policy" className="hover:text-emerald-500 transition">Privacy Policy</Link>
+          </nav>
+        </footer>
       </div>
     </div>
   );

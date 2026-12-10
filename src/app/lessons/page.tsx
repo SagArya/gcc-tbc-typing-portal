@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import GlowCursor from "@/components/GlowCursor";
 import ThemeToggle from "@/components/ThemeToggle";
+import { LessonsSeoGuide } from "@/components/SeoGuides";
 import { LESSONS_DATA, LessonItem } from "@/data/lessonsData";
 import {
   ArrowLeft,
@@ -289,10 +290,19 @@ function LessonsDashboardContent() {
           {renderTierSection("Tier 3: Intermediate (Diacritics & Shift Keys)", "bg-amber-500", intermediateLessons)}
           {renderTierSection("Tier 4: Advanced (Speed Exam & Paragraphs)", "bg-purple-500", advancedLessons)}
         </div>
+
+        {/* Touch Typing Curriculum Guide */}
+        <LessonsSeoGuide />
       </div>
 
-      <footer className="relative z-10 max-w-6xl mx-auto w-full pt-12 pb-6 text-center text-xs text-slate-500 font-mono">
+      <footer className="relative z-10 max-w-6xl mx-auto w-full pt-10 pb-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
         <span>GCC-TBC Typing • Structured Typing Academy</span>
+        <nav className="flex flex-wrap justify-center gap-4 font-semibold">
+          <Link href="/about" className="hover:text-cyan-500 transition">About Us</Link>
+          <Link href="/contact" className="hover:text-cyan-500 transition">Contact Us</Link>
+          <Link href="/privacy-policy" className="hover:text-cyan-500 transition">Privacy Policy</Link>
+          <Link href="/disclaimer" className="hover:text-cyan-500 transition">Disclaimer</Link>
+        </nav>
       </footer>
     </main>
   );

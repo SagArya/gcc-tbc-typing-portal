@@ -6,6 +6,7 @@ import Link from "next/link";
 import GlowCursor from "@/components/GlowCursor";
 import ThemeToggle from "@/components/ThemeToggle";
 import SeoContentSection from "@/components/SeoContentSection";
+import { HomeSeoGuide } from "@/components/SeoGuides";
 import {
   Timer,
   BookOpen,
@@ -123,7 +124,7 @@ export default function HomePage() {
           </div>
 
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.15] text-slate-900 dark:text-white">
-            GCC-TBC परीक्षेत १००% यशाची खात्री! <br className="hidden sm:inline" />
+            GCC-TBC परीक्षेची अचूक व परिपूर्ण तयारी! <br className="hidden sm:inline" />
             <span className="bg-gradient-to-r from-amber-500 via-orange-500 to-emerald-400 bg-clip-text text-transparent">
               Speed Passages + Real Exam MCQs
             </span>
@@ -419,10 +420,10 @@ export default function HomePage() {
         <section className="glass-panel p-6 sm:p-10 rounded-3xl border border-slate-200/80 dark:border-white/[0.08] space-y-8 shadow-xl">
           <div className="text-center max-w-2xl mx-auto space-y-2">
             <h2 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">
-              परीक्षेच्या १००% यशाची खात्री देणारी वैशिष्ट्ये
+              परीक्षेच्या अचूक तयारीसाठी उपयुक्त वैशिष्ट्ये
             </h2>
             <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-              GCC-TBC च्या प्रत्यक्ष परीक्षेतील प्रत्येक बारकाव्याचा अभ्यास करून तयार केलेली अचूक प्रणाली.
+              GCC-TBC च्या प्रत्यक्ष परीक्षेतील प्रत्येक बारकाव्याचा अभ्यास करून तयार केलेली सराव प्रणाली.
             </p>
           </div>
 
@@ -481,6 +482,38 @@ export default function HomePage() {
         <section className="glass-panel p-6 sm:p-10 rounded-3xl border border-slate-200/80 dark:border-white/[0.08] shadow-xl">
           <SeoContentSection />
         </section>
+
+        {/* Detailed Examination Guide */}
+        <HomeSeoGuide />
+
+        {/* AdSense & Policy Compliant Footer */}
+        <footer className="glass-panel p-6 sm:p-8 rounded-3xl border border-slate-200/80 dark:border-white/[0.08] text-xs text-slate-600 dark:text-slate-400">
+          <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div className="text-center sm:text-left space-y-1">
+              <p className="font-bold text-slate-900 dark:text-slate-200">
+                GCC TBC Typing Portal (gcctbctyping.in)
+              </p>
+              <p className="text-[11px]">
+                महाराष्ट्र राज्य परीक्षा परिषद (MSCE Pune) GCC-TBC टायपिंग परीक्षा सरावासाठी स्वतंत्र शैक्षणिक पोर्टल.
+              </p>
+            </div>
+
+            <nav className="flex flex-wrap justify-center gap-4 sm:gap-6 font-semibold">
+              <Link href="/about" className="hover:text-amber-500 transition">
+                About Us
+              </Link>
+              <Link href="/contact" className="hover:text-amber-500 transition">
+                Contact Us
+              </Link>
+              <Link href="/privacy-policy" className="hover:text-amber-500 transition">
+                Privacy Policy
+              </Link>
+              <Link href="/disclaimer" className="hover:text-amber-500 transition">
+                Disclaimer
+              </Link>
+            </nav>
+          </div>
+        </footer>
       </div>
     </div>
   );

@@ -18,7 +18,7 @@ import { ALL_ENGLISH_30_PASSAGES } from "@/data/english30Passages";
 import { ALL_ENGLISH_40_PASSAGES } from "@/data/english40Passages";
 import { english50Passages } from "@/data/english50Passages";
 import { english60Passages } from "@/data/english60Passages";
-
+import { SpeedTestSeoGuide } from "@/components/SeoGuides";
 import {
   ArrowLeft,
   Timer,
@@ -392,10 +392,11 @@ export default function SpeedTestPage() {
   };
 
   return (
-    <main className="h-screen w-screen overflow-hidden bg-slate-50 dark:bg-[#030712] text-slate-900 dark:text-slate-100 flex flex-col selection:bg-amber-400 selection:text-black font-sans relative px-3 pt-2 pb-2">
+    <main className="min-h-screen w-full overflow-x-hidden bg-slate-50 dark:bg-[#030712] text-slate-900 dark:text-slate-100 flex flex-col selection:bg-amber-400 selection:text-black font-sans relative px-3 pt-2 pb-12">
       <GlowCursor />
 
-      <div className="relative z-10 w-full flex-1 flex flex-col gap-2 max-w-[1600px] mx-auto min-h-0">
+      {/* Typing Workspace Section (Full Viewport Height) */}
+      <div className="relative z-10 w-full h-[calc(100vh-16px)] flex flex-col gap-2 max-w-[1600px] mx-auto min-h-[540px]">
         {/* Top Header Tab */}
         <header className="glass-panel px-3 py-1.5 rounded-2xl flex flex-wrap justify-between items-center gap-2 shrink-0">
           <div className="flex items-center gap-2.5">
@@ -665,31 +666,36 @@ export default function SpeedTestPage() {
             )}
           </div>
         </div>
-
-        {/* Modals & Dialogs */}
-        <ResultCard
-          isOpen={showResultModal}
-          onRestart={() => resetTest()}
-          onReview={() => {
-            setShowResultModal(false);
-            setIsReviewMode(true);
-          }}
-          metrics={metrics}
-          weakKeys={weakKeysMap}
-        />
-
-        <HistoryDashboard
-          isOpen={showHistoryModal}
-          onClose={() => setShowHistoryModal(false)}
-          history={history}
-          onClearHistory={() => {
-            if (confirm("तुम्हाला सर्व सराव इतिहास काढून टाकायचा आहे का?")) {
-              setHistory([]);
-              localStorage.removeItem(STORAGE_KEY);
-            }
-          }}
-        />
       </div>
+
+      {/* 📚 SEO & Exam Evaluation Guide (Visible on Scroll) */}
+      <div className="relative z-10 w-full">
+        <SpeedTestSeoGuide />
+      </div>
+
+      {/* Modals & Dialogs */}
+      <ResultCard
+        isOpen={showResultModal}
+        onRestart={() => resetTest()}
+        onReview={() => {
+          setShowResultModal(false);
+          setIsReviewMode(true);
+        }}
+        metrics={metrics}
+        weakKeys={weakKeysMap}
+      />
+
+      <HistoryDashboard
+        isOpen={showHistoryModal}
+        onClose={() => setShowHistoryModal(false)}
+        history={history}
+        onClearHistory={() => {
+          if (confirm("तुम्हाला सर्व सराव इतिहास काढून टाकायचा आहे का?")) {
+            setHistory([]);
+            localStorage.removeItem(STORAGE_KEY);
+          }
+        }}
+      />
     </main>
   );
 }

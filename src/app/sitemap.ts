@@ -1,8 +1,8 @@
 // src/app/sitemap.ts
 import { MetadataRoute } from "next";
+import { GUIDES_DATA } from "@/data/guidesData";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  // तुमचे कस्टम डोमेन घेतल्यावर येथे अपडेट करा (किंवा .env मध्ये NEXT_PUBLIC_SITE_URL सेट करा)
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://gcctbctyping.in";
 
   // १. मुख्य टूल, मार्गदर्शक आणि AdSense कायदेशीर पेजेस
@@ -44,6 +44,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.85,
     },
     {
+      url: `${baseUrl}/guides`,
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.85,
+    },
+    {
       url: `${baseUrl}/about`,
       lastModified: new Date(),
       changeFrequency: "monthly",
@@ -69,7 +75,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  // २. सर्व ६१ मराठी टायपिंग धडे (mr-lesson-1 ते mr-lesson-61)
+  // २. सर्व सविस्तर अभ्यास व मार्गदर्शक लेख (/guides/[slug])
+  const guideArticleRoutes: MetadataRoute.Sitemap = GUIDES_DATA.map((guide) => ({
+    url: `${baseUrl}/guides/${guide.slug}`,
+    lastModified: new Date(),
+    changeFrequency: "monthly",
+    priority: 0.8,
+  }));
+
+  // ३. सर्व ६१ मराठी टायपिंग धडे (mr-lesson-1 ते mr-lesson-61)
   const marathiLessonRoutes: MetadataRoute.Sitemap = Array.from(
     { length: 61 },
     (_, i) => ({
@@ -80,5 +94,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })
   );
 
-  return [...mainRoutes, ...marathiLessonRoutes];
+  return [...mainRoutes, ...guideArticleRoutes, ...marathiLessonRoutes];
 }

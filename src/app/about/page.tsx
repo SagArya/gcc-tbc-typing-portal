@@ -1,7 +1,7 @@
 // src/app/about/page.tsx
 import React from "react";
 import Link from "next/link";
-import { ArrowLeft, Target, Award, Keyboard, CheckCircle2 } from "lucide-react";
+import { ArrowLeft, Target, Award, Keyboard, CheckCircle2, Mail } from "lucide-react";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -31,13 +31,13 @@ export default function AboutPage() {
               GCC-TBC टायपिंग सराव पोर्टल बद्दल (About Us)
             </h1>
             <p className="text-sm text-slate-600 dark:text-slate-400">
-              महाराष्ट्रातील विद्यार्थ्यांना शासकीय संगणक टायपिंग प्रमाणपत्र परीक्षा (GCC-TBC) पहिल्याच प्रयत्नात उत्तीर्ण होण्यासाठी मदत करणारे आधुनिक शैक्षणिक व्यासपीठ.
+              महाराष्ट्रातील विद्यार्थ्यांना शासकीय संगणक टायपिंग प्रमाणपत्र परीक्षा (GCC-TBC) यशस्वीरीत्या उत्तीर्ण होण्यासाठी मदत करणारे स्वतंत्र शैक्षणिक व्यासपीठ.
             </p>
           </div>
 
           <div className="space-y-4 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
             <p>
-              <strong>GCC-TBC Typing Practice Portal</strong> ची निर्मिती खास अशा विद्यार्थ्यांसाठी करण्यात आली आहे जे महाराष्ट्र राज्य परीक्षा परिषद (MSCE, Pune) मार्फत घेतल्या जाणाऱ्या <strong>English 30/40 WPM</strong> आणि <strong>Marathi 30/40 WPM (Remington GAIL Layout)</strong> परीक्षेची तयारी करत आहेत.
+              <strong>GCC-TBC Typing Practice Portal (gcctbctyping.in)</strong> ची निर्मिती खास अशा विद्यार्थ्यांसाठी करण्यात आली आहे जे महाराष्ट्र राज्य परीक्षा परिषद (MSCE, Pune) मार्फत घेतल्या जाणाऱ्या <strong>English 30/40/50/60 WPM</strong> आणि <strong>Marathi 30/40 WPM (Remington GAIL Layout)</strong> परीक्षेची तयारी करत आहेत.
             </p>
             <p>
               अनेक विद्यार्थ्यांना टायपिंग इन्स्टिट्यूटच्या वेळेव्यतिरिक्त घरी किंवा लॅपटॉपवर अचूक <strong>Remington GAIL</strong> कीबोर्ड लेआउटवर सराव करण्यासाठी योग्य सॉफ्टवेअर उपलब्ध नसते. हीच अडचण लक्षात घेऊन आम्ही हे मोफत आणि परीक्षा-भिमुख (Exam-Oriented) ऑनलाइन पोर्टल तयार केले आहे.
@@ -86,7 +86,32 @@ export default function AboutPage() {
               </li>
             </ul>
           </div>
+
+          {/* Editorial & Independence Disclosure */}
+          <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-xs text-slate-600 dark:text-slate-300 space-y-1.5">
+            <p className="font-bold text-slate-900 dark:text-slate-100">
+              महत्त्वाची सूचना (Editorial Independence):
+            </p>
+            <p>
+              gcctbctyping.in हे महाराष्ट्रातील विद्यार्थ्यांच्या सरावासाठी चालवले जाणारे एक स्वतंत्र शैक्षणिक व्यासपीठ आहे. आमचा महाराष्ट्र राज्य परीक्षा परिषद (MSCE, Pune) किंवा कोणत्याही शासकीय संस्थेशी थेट संबंध नाही.
+            </p>
+            <p className="pt-1 flex items-center gap-1.5 font-medium">
+              <Mail className="w-3.5 h-3.5 text-emerald-500" />
+              <span>काही तांत्रिक अडचण किंवा सूचना असल्यास आमच्या <Link href="/contact" className="text-emerald-600 dark:text-emerald-400 underline">Contact Us</Link> पेजद्वारे संपर्क साधा.</span>
+            </p>
+          </div>
         </div>
+
+        {/* Footer Links */}
+        <footer className="flex flex-wrap justify-between items-center gap-4 text-xs text-slate-500 pt-2">
+          <span>© {new Date().getFullYear()} GCC TBC Typing Portal</span>
+          <nav className="flex flex-wrap gap-4 font-semibold">
+            <Link href="/" className="hover:text-emerald-500 transition">Home</Link>
+            <Link href="/contact" className="hover:text-emerald-500 transition">Contact Us</Link>
+            <Link href="/privacy-policy" className="hover:text-emerald-500 transition">Privacy Policy</Link>
+            <Link href="/disclaimer" className="hover:text-emerald-500 transition">Disclaimer</Link>
+          </nav>
+        </footer>
       </div>
     </div>
   );

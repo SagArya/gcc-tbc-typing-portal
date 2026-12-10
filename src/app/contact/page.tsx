@@ -3,7 +3,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Mail, MapPin, Send, CheckCircle } from "lucide-react";
+import { ArrowLeft, Mail, MapPin, Send, CheckCircle, ExternalLink } from "lucide-react";
 
 export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
@@ -14,6 +14,12 @@ export default function ContactPage() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim() || !email.trim() || !message.trim()) return;
+
+    const subject = encodeURIComponent(`GCC-TBC Portal Inquiry from ${name}`);
+    const body = encodeURIComponent(
+      `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`
+    );
+    window.location.href = `mailto:sagarpawar.arya@gmail.com?subject=${subject}&body=${body}`;
     setSubmitted(true);
   };
 
@@ -54,9 +60,13 @@ export default function ContactPage() {
                     <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                       आम्ही २४ ते ४८ तासांत उत्तर देण्याचा प्रयत्न करतो.
                     </p>
-                    <p className="text-sm font-mono font-semibold text-emerald-600 dark:text-emerald-400 mt-1">
-                      sagarpawar.arya@gmail.com
-                    </p>
+                    <a
+                      href="mailto:sagarpawar.arya@gmail.com"
+                      className="inline-flex items-center gap-1 text-sm font-mono font-semibold text-emerald-600 dark:text-emerald-400 mt-1 hover:underline"
+                    >
+                      <span>sagarpawar.arya@gmail.com</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
                   </div>
                 </div>
 
@@ -80,10 +90,10 @@ export default function ContactPage() {
                 <div className="p-6 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-center space-y-3">
                   <CheckCircle className="w-10 h-10 text-emerald-500 mx-auto" />
                   <h3 className="text-base font-bold text-emerald-700 dark:text-emerald-300">
-                    तुमचा संदेश यशस्वीरित्या पाठवला गेला आहे!
+                    तुमचा संदेश ईमेल ड्राफ्टमध्ये उघडला आहे!
                   </h3>
                   <p className="text-xs text-slate-600 dark:text-slate-400">
-                    संपर्क साधल्याबद्दल धन्यवाद. आम्ही लवकरच आपल्या ईमेलवर प्रतिसाद देऊ.
+                    ईमेल अ‍ॅपमधून Send बटण दाबून संदेश पाठवा. संपर्क साधल्याबद्दल धन्यवाद!
                   </p>
                   <button
                     onClick={() => {
@@ -153,6 +163,17 @@ export default function ContactPage() {
             </div>
           </div>
         </div>
+
+        {/* Footer Links */}
+        <footer className="flex flex-wrap justify-between items-center gap-4 text-xs text-slate-500 pt-2">
+          <span>© {new Date().getFullYear()} GCC TBC Typing Portal</span>
+          <nav className="flex flex-wrap gap-4 font-semibold">
+            <Link href="/" className="hover:text-emerald-500 transition">Home</Link>
+            <Link href="/about" className="hover:text-emerald-500 transition">About Us</Link>
+            <Link href="/privacy-policy" className="hover:text-emerald-500 transition">Privacy Policy</Link>
+            <Link href="/disclaimer" className="hover:text-emerald-500 transition">Disclaimer</Link>
+          </nav>
+        </footer>
       </div>
     </div>
   );
